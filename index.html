@@ -28,7 +28,6 @@ summary{cursor:pointer;font-weight:700}
 .chip.on{background:var(--sun);color:#241a4a}
 .lnk{border:0;background:none;color:var(--tx);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:2px 6px;text-decoration:underline}
 .muted{color:var(--mu);font-size:14px;margin:8px 0 0}
-.note{background:var(--badbg);color:var(--bad);border:2px solid var(--bd);border-radius:12px;padding:8px 12px;margin-bottom:14px;font-weight:600;font-size:14px}.note:empty{display:none}
 .card{background:var(--sf);border:3px solid var(--bd);border-radius:24px;padding:24px 16px;text-align:center;min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 0 var(--bd)}
 .card.tap{cursor:pointer}
 .big{font:800 120px/1.1 "Zen Maru Gothic","Hiragino Sans","Yu Gothic",sans-serif;color:var(--ac)}
@@ -44,7 +43,6 @@ input#ans{font:700 24px "Zen Maru Gothic",sans-serif;text-align:center;width:min
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .opt{border:3px solid var(--bd);background:var(--sf);color:var(--tx);font:800 26px "Zen Maru Gothic",sans-serif;padding:14px 8px;border-radius:16px;cursor:pointer;box-shadow:0 4px 0 var(--bd)}
 .opt:hover{background:var(--ac2)}.opt.ok{background:var(--okbg)}.opt.no{background:var(--badbg)}
-.spk{border:0;background:none;font-size:24px;cursor:pointer;color:var(--mu)}
 table{width:100%;border-collapse:collapse;background:var(--sf);border:2.5px solid var(--bd);border-radius:14px;overflow:hidden}
 th,td{padding:8px 10px;text-align:center;border-bottom:2px solid var(--ac2)}
 th{background:var(--ac2);font-weight:700;font-size:14px}td.k{font:800 22px "Zen Maru Gothic",sans-serif}
@@ -133,20 +131,6 @@ function rec(ok){
   const c=Q.cur.c;ST[c]=ST[c]||[0,0];ST[c][ok?0:1]++;
   S.streak=ok?S.streak+1:0;S.best=Math.max(S.best,S.streak);save();
 }
-let JV=null;
-function pickVoice(){try{const v=speechSynthesis.getVoices();JV=v.find(x=>x.lang.replace('_','-')==='ja-JP')||v.find(x=>x.lang.toLowerCase().startsWith('ja'))||null}catch(e){}}
-try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function note(m){const el=$('#note');if(!el)return;el.textContent=m;clearTimeout(Q.nt);Q.nt=setTimeout(()=>{el.textContent=''},5000)}
-function speak(){
-  try{
-    if(!('speechSynthesis' in window)){note('เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน');return}
-    pickVoice();
-    if(!JV){note('เครื่องนี้ยังไม่มีเสียงภาษาญี่ปุ่น ลองเปิดด้วย Edge หรือมือถือ หรือติดตั้งเสียงญี่ปุ่นเพิ่มในระบบ');return}
-    const u=new SpeechSynthesisUtterance(Q.cur.c);u.lang='ja-JP';u.voice=JV;u.rate=.8;
-    if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(()=>speechSynthesis.speak(u),120)}else speechSynthesis.speak(u);
-  }catch(e){note('เล่นเสียงไม่สำเร็จ ลองใหม่อีกครั้ง')}
-}
-
 const PRESETS=[
  {name:'ฮิรางานะครบ',desc:'46 ตัวพื้นฐาน',types:{h:true,k:false},groups:BASIC},
  {name:'คาตาคานะครบ',desc:'46 ตัวพื้นฐาน',types:{h:false,k:true},groups:BASIC},
@@ -170,21 +154,20 @@ function practiceHTML(){
   const c=Q.cur;
   if(!c)return `<div class="card"><p class="muted">เลือกชุดอักษรและกลุ่มอย่างน้อยอย่างละหนึ่งอย่างเพื่อเริ่มฝึก</p></div>`;
   const kind=c.t==='h'?'ひらがな':'カタカナ';
-  const spk=`<button class="spk" data-act="speak" aria-label="ฟังเสียงอ่าน">🔊</button>`;
   if(S.mode==='flash'){
     return `<div class="card tap" data-act="flip" tabindex="0"><div class="kind">${kind}</div><div class="big">${c.c}</div>
-      ${Q.flip?`<div class="rom">${c.r}</div>`:'<div class="muted">แตะเพื่อดู romaji</div>'}${spk}</div>
+      ${Q.flip?`<div class="rom">${c.r}</div>`:'<div class="muted">แตะเพื่อดู romaji</div>'}</div>
       ${Q.flip?`<div class="acts"><button class="btn alt" data-act="again">ยังไม่แน่น</button><button class="btn" data-act="know">จำได้</button></div>`:''}`;
   }
   if(S.mode==='type'){
     const cls=Q.phase==='right'?' ok':Q.phase==='wrong'?' no':'';
     const fb=Q.phase==='right'?'<div class="fb ok">ถูกต้อง</div>':Q.phase==='wrong'?`<div class="fb no">คำตอบคือ ${c.r}${c.a.length?` (หรือ ${c.a.join(', ')})`:''}</div>`:'<div class="fb"></div>';
-    return `<div class="card${cls}"><div class="kind">${kind}</div><div class="big">${c.c}</div>${spk}
+    return `<div class="card${cls}"><div class="kind">${kind}</div><div class="big">${c.c}</div>
       <input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์ romaji" value="${Q.typed}"${Q.phase!=='ask'?' readonly':''}>${fb}</div>
       <div class="acts">${Q.phase==='ask'?'<button class="btn" data-act="submit">ตรวจคำตอบ</button>':'<button class="btn" data-act="next">ข้อต่อไป</button>'}</div>`;
   }
   const done=Q.phase!=='ask';
-  return `<div class="card"><div class="kind">${kind}</div><div class="big">${c.c}</div>${spk}</div>
+  return `<div class="card"><div class="kind">${kind}</div><div class="big">${c.c}</div></div>
     <div class="grid">${Q.opts.map((o,i)=>{
       let cl='';if(done){if(isRight(c,o))cl=' ok';else if(i===Q.pick)cl=' no'}
       return `<button class="opt${cl}" data-opt="${i}">${o}</button>`}).join('')}</div>
@@ -201,7 +184,7 @@ function statsHTML(){
 function render(){
   const tabs=[['flash','แฟลชการ์ด'],['type','พิมพ์ตอบ'],['choice','เลือกตอบ'],['stats','สถิติ']];
   $('#app').innerHTML=`<header><h1>かな練習</h1><div class="sc">streak <b>${S.streak}</b></div></header>
-  <nav class="tabs">${tabs.map(([m,l])=>`<button class="tab${S.mode===m?' on':''}" data-mode="${m}">${l}</button>`).join('')}</nav><div id="note" class="note" role="status"></div><p class="hint">${HINT[S.mode]}</p>
+  <nav class="tabs">${tabs.map(([m,l])=>`<button class="tab${S.mode===m?' on':''}" data-mode="${m}">${l}</button>`).join('')}</nav><p class="hint">${HINT[S.mode]}</p>
   ${S.mode==='stats'?statsHTML():settingsHTML()+practiceHTML()}`;
   const i=$('#ans');if(i&&Q.phase==='ask')i.focus();
 }
@@ -231,7 +214,6 @@ document.addEventListener('click',e=>{
     case'again':rec(false);next();break;
     case'submit':submit();break;
     case'next':next();break;
-    case'speak':speak();break;
     case'basic':setGroups([...BASIC]);break;
     case'all':setGroups([...GROUPS]);break;
     case'none':setGroups([]);break;
