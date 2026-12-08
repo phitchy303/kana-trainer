@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ทวนฮิรางานะ・คาตาคานะ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f3f8;--sf:#fff;--tx:#1b2236;--mu:#66708a;--bd:#d9deea;--ac:#35479b;--ac2:#e6e9f7;--ok:#23704f;--okbg:#e2f3ea;--bad:#b3322a;--badbg:#fbe8e6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131d;--sf:#1a1f2e;--tx:#e8ebf5;--mu:#98a1bb;--bd:#2c3347;--ac:#9aabf5;--ac2:#252c47;--ok:#7fd3a8;--okbg:#18372a;--bad:#f09a92;--badbg:#3d201d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10131d;--sf:#1a1f2e;--tx:#e8ebf5;--mu:#98a1bb;--bd:#2c3347;--ac:#9aabf5;--ac2:#252c47;--ok:#7fd3a8;--okbg:#18372a;--bad:#f09a92;--badbg:#3d201d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Sarabun","Zen Maru Gothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+h1{font:700 22px/1.2 "Zen Maru Gothic","Sarabun",sans-serif;margin:0}
+.sc{font-weight:600;color:var(--mu)}.sc b{color:var(--tx)}
+.tabs{display:flex;gap:4px;background:var(--ac2);padding:4px;border-radius:12px;margin-bottom:12px}
+.tab{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-weight:600;padding:8px 4px;border-radius:9px;cursor:pointer}
+.tab.on{background:var(--sf);color:var(--ac);box-shadow:0 1px 3px rgba(20,30,60,.12)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+details{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chip{border:1px solid var(--bd);background:var(--sf);color:var(--tx);font:500 16px "Zen Maru Gothic","Sarabun",sans-serif;min-width:42px;padding:4px 10px;border-radius:8px;cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--sf)}
+.lnk{border:0;background:none;color:var(--ac);font:inherit;font-size:14px;cursor:pointer;padding:2px 6px;text-decoration:underline}
+.muted{color:var(--mu);font-size:14px;margin:8px 0 0}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:24px 16px;text-align:center;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.card.tap{cursor:pointer}
+.big{font:700 112px/1.1 "Zen Maru Gothic","Hiragino Sans","Yu Gothic",sans-serif}
+.rom{font:700 40px/1.2 "Zen Maru Gothic",sans-serif;color:var(--ac)}
+.kind{font-size:13px;color:var(--mu)}
+.fb{min-height:28px;font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.card.ok{background:var(--okbg);border-color:var(--ok)}.card.no{background:var(--badbg);border-color:var(--bad)}
+input#ans{font:600 24px "Zen Maru Gothic",sans-serif;text-align:center;width:min(220px,80%);padding:8px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx)}
+.btn{border:0;background:var(--ac);color:var(--sf);font:600 16px "Sarabun",sans-serif;padding:10px 20px;border-radius:12px;cursor:pointer}
+.btn.alt{background:var(--ac2);color:var(--ac)}
+.acts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.opt{border:2px solid var(--bd);background:var(--sf);color:var(--tx);font:700 24px "Zen Maru Gothic",sans-serif;padding:14px 8px;border-radius:14px;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--bad);background:var(--badbg)}
+.spk{border:0;background:none;font-size:22px;cursor:pointer;color:var(--mu)}
+table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+th,td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--bd)}
+th{color:var(--mu);font-weight:600;font-size:14px}td.k{font:700 22px "Zen Maru Gothic",sans-serif}
+.stat{display:flex;gap:10px;margin-bottom:14px}.stat div{flex:1;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:24px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const kt=s=>[...s].map(c=>String.fromCharCode(c.charCodeAt(0)+0x60)).join('');
+const ROWS=[
+['a','あいうえお','a i u e o'],['k','かきくけこ','ka ki ku ke ko'],['s','さしすせそ','sa shi su se so'],
+['t','たちつてと','ta chi tsu te to'],['n','なにぬねの','na ni nu ne no'],['h','はひふへほ','ha hi fu he ho'],
+['m','まみむめも','ma mi mu me mo'],['y','やゆよ','ya yu yo'],['r','らりるれろ','ra ri ru re ro'],['w','わをん','wa wo n'],
+['g','がぎぐげご','ga gi gu ge go'],['z','ざじずぜぞ','za ji zu ze zo'],['d','だぢづでど','da ji zu de do'],
+['b','ばびぶべぼ','ba bi bu be bo'],['p','ぱぴぷぺぽ','pa pi pu pe po']];
+const YO=[['き','ky'],['し','sh'],['ち','ch'],['に','ny'],['ひ','hy'],['み','my'],['り','ry'],['ぎ','gy'],['じ','j'],['び','by'],['ぴ','py']];
+const BASIC=['a','k','s','t','n','h','m','y','r','w'];
+const LABEL={yo:'きゃ'};
+function alts(c,r){
+  const a=[],M={shi:'si',chi:'ti',tsu:'tu',fu:'hu',wo:'o',n:'nn'};
+  if(c.length===1){
+    if(M[r])a.push(M[r]);
+    if(c==='じ')a.push('zi');if(c==='ぢ')a.push('di','zi');if(c==='づ')a.push('du');
+  }else{
+    if(r.startsWith('sh'))a.push('sy'+r[2]);
+    if(r.startsWith('ch'))a.push('ty'+r[2]);
+    if(r[0]==='j')a.push('zy'+r[1],'jy'+r[1]);
+  }
+  return a;
+}
+const KANA=[];
+function add(g,c,r){const a=alts(c,r);KANA.push({c,r,a,t:'h',g});const k=kt(c);KANA.push({c:k,r,a,t:'k',g})}
+ROWS.forEach(([g,h,r])=>{const rs=r.split(' ');[...h].forEach((c,i)=>add(g,c,rs[i]))});
+YO.forEach(([b,p])=>[['ゃ','a'],['ゅ','u'],['ょ','o']].forEach(([s,v])=>add('yo',b+s,p+v)));
+const GROUPS=[...ROWS.map(r=>r[0]),'yo'];
+const gLabel=g=>LABEL[g]||ROWS.find(r=>r[0]===g)[1][0];
+
+let S={types:{h:true,k:false},groups:['a','k'],mode:'type',best:0,streak:0},ST={};
+try{const d=JSON.parse(localStorage.getItem('kana-trainer-v1'));if(d){S=Object.assign(S,d.S||{});ST=d.ST||{}}}catch(e){}
+S.streak=0;
+if(S.mode==='stats')S.mode='type';
+function save(){try{localStorage.setItem('kana-trainer-v1',JSON.stringify({S,ST}))}catch(e){}}
+
+let Q={cur:null,phase:'ask',flip:false,opts:[],pick:-1,typed:'',timer:0,confirm:false};
+const $=s=>document.querySelector(s);
+const poolOf=()=>KANA.filter(k=>S.types[k.t]&&S.groups.includes(k.g));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const isRight=(k,v)=>v===k.r||k.a.includes(v);
+
+function pickNext(){
+  const pool=poolOf();if(!pool.length)return null;
+  const ws=pool.map(k=>{
+    if(k===Q.cur&&pool.length>1)return 0;
+    const s=ST[k.c]||[0,0];
+    return Math.max(.3,1+2*Math.min(s[1],4)-.3*Math.min(s[0],8)+(s[0]+s[1]?0:1.5));
+  });
+  let x=Math.random()*ws.reduce((a,b)=>a+b,0);
+  for(let i=0;i<pool.length;i++){x-=ws[i];if(x<=0)return pool[i]}
+  return pool[pool.length-1];
+}
+function next(){
+  clearTimeout(Q.timer);
+  Q.cur=pickNext();Q.phase='ask';Q.flip=false;Q.pick=-1;Q.typed='';
+  if(Q.cur){
+    const c=Q.cur;
+    const cand=[...new Set([...poolOf(),...KANA].filter(k=>k.t===c.t&&!isRight(c,k.r)&&!k.a.includes(c.r)).map(k=>k.r))];
+    const inPool=[...new Set(poolOf().map(k=>k.r))].filter(r=>cand.includes(r));
+    const d=shuffle(inPool).slice(0,3);
+    shuffle(cand).forEach(r=>{if(d.length<3&&!d.includes(r))d.push(r)});
+    Q.opts=shuffle([c.r,...d]);
+  }
+  render();
+}
+function rec(ok){
+  const c=Q.cur.c;ST[c]=ST[c]||[0,0];ST[c][ok?0:1]++;
+  S.streak=ok?S.streak+1:0;S.best=Math.max(S.best,S.streak);save();
+}
+function speak(){
+  try{const u=new SpeechSynthesisUtterance(Q.cur.c);u.lang='ja-JP';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+
+function settingsHTML(){
+  const n=poolOf().length;
+  return `<details${n?'':' open'}><summary>เลือกชุดอักษร (${n} ตัว)</summary>
+  <div class="row">${[['h','ひらがな'],['k','カタカナ']].map(([t,l])=>`<button class="chip${S.types[t]?' on':''}" data-type="${t}">${l}</button>`).join('')}</div>
+  <div class="row">${GROUPS.map(g=>`<button class="chip${S.groups.includes(g)?' on':''}" data-group="${g}">${gLabel(g)}</button>`).join('')}</div>
+  <div class="row"><button class="lnk" data-act="basic">แถวพื้นฐาน</button><button class="lnk" data-act="all">ทั้งหมด</button><button class="lnk" data-act="none">ล้าง</button></div>
+  <p class="muted">が–ぽ คือเสียงขุ่น/กึ่งขุ่น และ きゃ คือเสียงควบ ตัวที่ตอบผิดบ่อยจะโผล่มาบ่อยขึ้น</p></details>`;
+}
+function practiceHTML(){
+  const c=Q.cur;
+  if(!c)return `<div class="card"><p class="muted">เลือกชุดอักษรและกลุ่มอย่างน้อยอย่างละหนึ่งอย่างเพื่อเริ่มฝึก</p></div>`;
+  const kind=c.t==='h'?'ひらがな':'カタカナ';
+  const spk=`<button class="spk" data-act="speak" aria-label="ฟังเสียงอ่าน">🔊</button>`;
+  if(S.mode==='flash'){
+    return `<div class="card tap" data-act="flip" tabindex="0"><div class="kind">${kind}</div><div class="big">${c.c}</div>
+      ${Q.flip?`<div class="rom">${c.r}</div>`:'<div class="muted">แตะเพื่อดู romaji</div>'}${spk}</div>
+      ${Q.flip?`<div class="acts"><button class="btn alt" data-act="again">ยังไม่แน่น</button><button class="btn" data-act="know">จำได้</button></div>`:''}`;
+  }
+  if(S.mode==='type'){
+    const cls=Q.phase==='right'?' ok':Q.phase==='wrong'?' no':'';
+    const fb=Q.phase==='right'?'<div class="fb ok">ถูกต้อง</div>':Q.phase==='wrong'?`<div class="fb no">คำตอบคือ ${c.r}${c.a.length?` (หรือ ${c.a.join(', ')})`:''}</div>`:'<div class="fb"></div>';
+    return `<div class="card${cls}"><div class="kind">${kind}</div><div class="big">${c.c}</div>${spk}
+      <input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์ romaji" value="${Q.typed}"${Q.phase!=='ask'?' readonly':''}>${fb}</div>
+      <div class="acts">${Q.phase==='ask'?'<button class="btn" data-act="submit">ตรวจคำตอบ</button>':'<button class="btn" data-act="next">ข้อต่อไป</button>'}</div>`;
+  }
+  const done=Q.phase!=='ask';
+  return `<div class="card"><div class="kind">${kind}</div><div class="big">${c.c}</div>${spk}</div>
+    <div class="grid">${Q.opts.map((o,i)=>{
+      let cl='';if(done){if(isRight(c,o))cl=' ok';else if(i===Q.pick)cl=' no'}
+      return `<button class="opt${cl}" data-opt="${i}">${o}</button>`}).join('')}</div>
+    ${done?'<div class="acts"><button class="btn" data-act="next">ข้อต่อไป</button></div>':''}`;
+}
+function statsHTML(){
+  const rows=Object.entries(ST).map(([c,[ok,no]])=>({c,ok,no,p:Math.round(100*ok/(ok+no))}));
+  const ok=rows.reduce((a,r)=>a+r.ok,0),no=rows.reduce((a,r)=>a+r.no,0);
+  const weak=rows.filter(r=>r.no>0).sort((a,b)=>a.p-b.p||b.no-a.no).slice(0,15);
+  return `<div class="stat"><div><b>${ok+no}</b>ครั้งที่ฝึก</div><div><b>${ok+no?Math.round(100*ok/(ok+no)):0}%</b>แม่นยำ</div><div><b>${S.best}</b>streak สูงสุด</div></div>
+  ${weak.length?`<table><tr><th>ตัวอักษร</th><th>ถูก</th><th>ผิด</th><th>แม่นยำ</th></tr>${weak.map(r=>`<tr><td class="k">${r.c}</td><td>${r.ok}</td><td>${r.no}</td><td>${r.p}%</td></tr>`).join('')}</table>`:'<p class="muted">ยังไม่มีตัวที่ตอบผิด ลองฝึกก่อนแล้วกลับมาดูที่นี่</p>'}
+  <div class="acts">${Q.confirm?'<button class="btn" data-act="reset2">ยืนยันล้างสถิติ</button><button class="btn alt" data-act="cancel">ยกเลิก</button>':'<button class="btn alt" data-act="reset">ล้างสถิติ</button>'}</div>`;
+}
+function render(){
+  const tabs=[['flash','แฟลชการ์ด'],['type','พิมพ์ตอบ'],['choice','เลือกตอบ'],['stats','สถิติ']];
+  $('#app').innerHTML=`<header><h1>かな練習</h1><div class="sc">streak <b>${S.streak}</b></div></header>
+  <nav class="tabs">${tabs.map(([m,l])=>`<button class="tab${S.mode===m?' on':''}" data-mode="${m}">${l}</button>`).join('')}</nav>
+  ${S.mode==='stats'?statsHTML():settingsHTML()+practiceHTML()}`;
+  const i=$('#ans');if(i&&Q.phase==='ask')i.focus();
+}
+function submit(){
+  const i=$('#ans');if(!i||Q.phase!=='ask')return;
+  const v=i.value.trim().toLowerCase();if(!v)return;
+  Q.typed=i.value;const ok=isRight(Q.cur,v);Q.phase=ok?'right':'wrong';rec(ok);render();
+  if(ok)Q.timer=setTimeout(next,800);
+}
+function choose(i){
+  if(Q.phase!=='ask'||i>=Q.opts.length)return;
+  const ok=isRight(Q.cur,Q.opts[i]);Q.pick=i;Q.phase=ok?'right':'wrong';rec(ok);render();
+  if(ok)Q.timer=setTimeout(next,800);
+}
+function setGroups(g){S.groups=g;save();next()}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-mode],[data-type],[data-group],[data-act],[data-opt]');if(!t)return;
+  const d=t.dataset;
+  if(d.mode){clearTimeout(Q.timer);S.mode=d.mode;Q.confirm=false;save();d.mode==='stats'?render():next()}
+  else if(d.type){S.types[d.type]=!S.types[d.type];save();next();const el=$('details');if(el)el.open=true}
+  else if(d.group){const g=d.group;S.groups=S.groups.includes(g)?S.groups.filter(x=>x!==g):[...S.groups,g];save();next();const el=$('details');if(el)el.open=true}
+  else if(d.opt!==undefined)choose(+d.opt);
+  else switch(d.act){
+    case'flip':Q.flip=!Q.flip;render();break;
+    case'know':rec(true);next();break;
+    case'again':rec(false);next();break;
+    case'submit':submit();break;
+    case'next':next();break;
+    case'speak':speak();break;
+    case'basic':setGroups([...BASIC]);break;
+    case'all':setGroups([...GROUPS]);break;
+    case'none':setGroups([]);break;
+    case'reset':Q.confirm=true;render();break;
+    case'cancel':Q.confirm=false;render();break;
+    case'reset2':ST={};S.best=0;S.streak=0;Q.confirm=false;save();render();break;
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(S.mode==='stats'||!Q.cur)return;
+  const k=e.key;
+  if(S.mode==='type'&&k==='Enter'){e.preventDefault();Q.phase==='ask'?submit():next()}
+  else if(S.mode==='choice'){
+    if(/^[1-4]$/.test(k))choose(+k-1);
+    else if(k==='Enter'&&Q.phase!=='ask')next();
+  }else if(S.mode==='flash'&&e.target.tagName!=='BUTTON'){
+    if(k===' '||k==='Enter'){e.preventDefault();Q.flip=!Q.flip;render()}
+    else if(Q.flip&&(k==='ArrowRight'||k==='1')){rec(true);next()}
+    else if(Q.flip&&(k==='ArrowLeft'||k==='2')){rec(false);next()}
+  }
+});
+next();
+</script>
+</body>
+</html>
