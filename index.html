@@ -7,47 +7,58 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1f3f8;--sf:#fff;--tx:#1b2236;--mu:#66708a;--bd:#d9deea;--ac:#35479b;--ac2:#e6e9f7;--ok:#23704f;--okbg:#e2f3ea;--bad:#b3322a;--badbg:#fbe8e6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131d;--sf:#1a1f2e;--tx:#e8ebf5;--mu:#98a1bb;--bd:#2c3347;--ac:#9aabf5;--ac2:#252c47;--ok:#7fd3a8;--okbg:#18372a;--bad:#f09a92;--badbg:#3d201d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10131d;--sf:#1a1f2e;--tx:#e8ebf5;--mu:#98a1bb;--bd:#2c3347;--ac:#9aabf5;--ac2:#252c47;--ok:#7fd3a8;--okbg:#18372a;--bad:#f09a92;--badbg:#3d201d;color-scheme:dark}
+:root{--bg:#f1edff;--sf:#fff;--tx:#241a4a;--mu:#6b6492;--bd:#241a4a;--ac:#6c4cf5;--ac2:#e4dcff;--ok:#067a5c;--okbg:#c9f5e6;--bad:#b81847;--badbg:#ffd9e6;--sun:#ffc933;--pk:#ff5c93;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17122e;--sf:#251d4a;--tx:#f4f0ff;--mu:#b3a9e0;--bd:#a99cff;--ac:#7a5af8;--ac2:#34296b;--ok:#3be0b5;--okbg:#12423a;--bad:#ff7aa5;--badbg:#4a1d38;--sun:#ffd24d;--pk:#ff5c93;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17122e;--sf:#251d4a;--tx:#f4f0ff;--mu:#b3a9e0;--bd:#a99cff;--ac:#7a5af8;--ac2:#34296b;--ok:#3be0b5;--okbg:#12423a;--bad:#ff7aa5;--badbg:#4a1d38;--sun:#ffd24d;--pk:#ff5c93;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Sarabun","Zen Maru Gothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
-#app{max-width:560px;margin:0 auto;padding:16px 16px 40px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-h1{font:700 22px/1.2 "Zen Maru Gothic","Sarabun",sans-serif;margin:0}
-.sc{font-weight:600;color:var(--mu)}.sc b{color:var(--tx)}
-.tabs{display:flex;gap:4px;background:var(--ac2);padding:4px;border-radius:12px;margin-bottom:12px}
-.tab{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-weight:600;padding:8px 4px;border-radius:9px;cursor:pointer}
-.tab.on{background:var(--sf);color:var(--ac);box-shadow:0 1px 3px rgba(20,30,60,.12)}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-details{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin-bottom:14px}
-summary{cursor:pointer;font-weight:600}
-.row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
-.chip{border:1px solid var(--bd);background:var(--sf);color:var(--tx);font:500 16px "Zen Maru Gothic","Sarabun",sans-serif;min-width:42px;padding:4px 10px;border-radius:8px;cursor:pointer}
-.chip.on{background:var(--ac);border-color:var(--ac);color:var(--sf)}
-.lnk{border:0;background:none;color:var(--ac);font:inherit;font-size:14px;cursor:pointer;padding:2px 6px;text-decoration:underline}
+body{margin:0;background:var(--bg) radial-gradient(var(--ac2) 1.5px,transparent 1.5px) 0 0/22px 22px;color:var(--tx);font:16px/1.6 "Sarabun","Zen Maru Gothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:18px 16px 44px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+h1{font:800 26px/1.2 "Zen Maru Gothic","Sarabun",sans-serif;margin:0;background:var(--sun);color:#241a4a;padding:4px 14px;border:2.5px solid var(--bd);border-radius:14px;box-shadow:0 4px 0 var(--bd);transform:rotate(-2deg)}
+.sc{background:var(--pk);color:#fff;font-weight:700;padding:4px 14px;border-radius:99px;border:2.5px solid var(--bd)}.sc::before{content:"🔥 "}.sc b{color:#fff}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{flex:1;white-space:nowrap;border:2.5px solid var(--bd);background:var(--sf);color:var(--tx);font:700 13px "Sarabun",sans-serif;padding:8px 2px;border-radius:12px;cursor:pointer;box-shadow:0 4px 0 var(--bd);transition:transform .08s}
+.tab.on{background:var(--ac);color:#fff;transform:translateY(3px);box-shadow:0 1px 0 var(--bd)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+details{background:var(--sf);border:2.5px solid var(--bd);border-radius:16px;padding:10px 14px;margin-bottom:18px;box-shadow:0 4px 0 var(--bd)}
+summary{cursor:pointer;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{border:2px solid var(--bd);background:var(--sf);color:var(--tx);font:700 16px "Zen Maru Gothic","Sarabun",sans-serif;min-width:44px;padding:4px 10px;border-radius:10px;cursor:pointer;box-shadow:0 2px 0 var(--bd)}
+.chip.on{background:var(--sun);color:#241a4a}
+.lnk{border:0;background:none;color:var(--tx);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:2px 6px;text-decoration:underline}
 .muted{color:var(--mu);font-size:14px;margin:8px 0 0}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:24px 16px;text-align:center;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.note{background:var(--badbg);color:var(--bad);border:2px solid var(--bd);border-radius:12px;padding:8px 12px;margin-bottom:14px;font-weight:600;font-size:14px}.note:empty{display:none}
+.card{background:var(--sf);border:3px solid var(--bd);border-radius:24px;padding:24px 16px;text-align:center;min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 0 var(--bd)}
 .card.tap{cursor:pointer}
-.big{font:700 112px/1.1 "Zen Maru Gothic","Hiragino Sans","Yu Gothic",sans-serif}
-.rom{font:700 40px/1.2 "Zen Maru Gothic",sans-serif;color:var(--ac)}
-.kind{font-size:13px;color:var(--mu)}
-.fb{min-height:28px;font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
-.card.ok{background:var(--okbg);border-color:var(--ok)}.card.no{background:var(--badbg);border-color:var(--bad)}
-input#ans{font:600 24px "Zen Maru Gothic",sans-serif;text-align:center;width:min(220px,80%);padding:8px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx)}
-.btn{border:0;background:var(--ac);color:var(--sf);font:600 16px "Sarabun",sans-serif;padding:10px 20px;border-radius:12px;cursor:pointer}
-.btn.alt{background:var(--ac2);color:var(--ac)}
-.acts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.opt{border:2px solid var(--bd);background:var(--sf);color:var(--tx);font:700 24px "Zen Maru Gothic",sans-serif;padding:14px 8px;border-radius:14px;cursor:pointer}
-.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--bad);background:var(--badbg)}
-.spk{border:0;background:none;font-size:22px;cursor:pointer;color:var(--mu)}
-table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
-th,td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--bd)}
-th{color:var(--mu);font-weight:600;font-size:14px}td.k{font:700 22px "Zen Maru Gothic",sans-serif}
-.stat{display:flex;gap:10px;margin-bottom:14px}.stat div{flex:1;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
-.stat b{display:block;font-size:24px}
+.big{font:800 120px/1.1 "Zen Maru Gothic","Hiragino Sans","Yu Gothic",sans-serif;color:var(--ac)}
+.rom{font:800 44px/1.2 "Zen Maru Gothic",sans-serif;color:var(--pk)}
+.kind{font-size:13px;font-weight:700;background:var(--ac2);padding:2px 14px;border-radius:99px}
+.fb{min-height:28px;font-weight:700}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.card.ok{background:var(--okbg)}.card.no{background:var(--badbg)}
+input#ans{font:700 24px "Zen Maru Gothic",sans-serif;text-align:center;width:min(220px,80%);padding:8px;border:3px solid var(--bd);border-radius:14px;background:var(--sf);color:var(--tx)}
+.btn{border:2.5px solid var(--bd);background:var(--ac);color:#fff;font:700 17px "Sarabun",sans-serif;padding:10px 22px;border-radius:14px;cursor:pointer;box-shadow:0 4px 0 var(--bd);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bd)}
+.btn.alt{background:var(--sf);color:var(--tx)}
+.acts{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.opt{border:3px solid var(--bd);background:var(--sf);color:var(--tx);font:800 26px "Zen Maru Gothic",sans-serif;padding:14px 8px;border-radius:16px;cursor:pointer;box-shadow:0 4px 0 var(--bd)}
+.opt:hover{background:var(--ac2)}.opt.ok{background:var(--okbg)}.opt.no{background:var(--badbg)}
+.spk{border:0;background:none;font-size:24px;cursor:pointer;color:var(--mu)}
+table{width:100%;border-collapse:collapse;background:var(--sf);border:2.5px solid var(--bd);border-radius:14px;overflow:hidden}
+th,td{padding:8px 10px;text-align:center;border-bottom:2px solid var(--ac2)}
+th{background:var(--ac2);font-weight:700;font-size:14px}td.k{font:800 22px "Zen Maru Gothic",sans-serif}
+.stat{display:flex;gap:10px;margin-bottom:16px}.stat div{flex:1;border:2.5px solid var(--bd);border-radius:14px;padding:10px;text-align:center;box-shadow:0 4px 0 var(--bd);background:var(--ac2);font-weight:600}
+.stat div:nth-child(2){background:var(--okbg)}.stat div:nth-child(3){background:var(--sun);color:#241a4a}
+.stat b{display:block;font-size:26px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.preset{border:2.5px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--bd);font:inherit;display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.preset span{font-size:13px;color:var(--mu)}
+.preset.on{background:var(--sun);color:#241a4a}.preset.on span{color:#241a4a}
+.preset:last-child:nth-child(odd){grid-column:1/-1}
+.chip small{display:block;font:600 11px "Sarabun",sans-serif;opacity:.75;line-height:1.1}
+.hint{text-align:center;color:var(--mu);font-size:14px;margin:-4px 0 14px}.hint:empty{display:none}
+@media (prefers-reduced-motion:reduce){.tab,.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -82,7 +93,7 @@ YO.forEach(([b,p])=>[['ゃ','a'],['ゅ','u'],['ょ','o']].forEach(([s,v])=>add('
 const GROUPS=[...ROWS.map(r=>r[0]),'yo'];
 const gLabel=g=>LABEL[g]||ROWS.find(r=>r[0]===g)[1][0];
 
-let S={types:{h:true,k:false},groups:['a','k'],mode:'type',best:0,streak:0},ST={};
+let S={types:{h:true,k:false},groups:[...BASIC],mode:'type',best:0,streak:0},ST={};
 try{const d=JSON.parse(localStorage.getItem('kana-trainer-v1'));if(d){S=Object.assign(S,d.S||{});ST=d.ST||{}}}catch(e){}
 S.streak=0;
 if(S.mode==='stats')S.mode='type';
@@ -122,17 +133,38 @@ function rec(ok){
   const c=Q.cur.c;ST[c]=ST[c]||[0,0];ST[c][ok?0:1]++;
   S.streak=ok?S.streak+1:0;S.best=Math.max(S.best,S.streak);save();
 }
+let JV=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();JV=v.find(x=>x.lang.replace('_','-')==='ja-JP')||v.find(x=>x.lang.toLowerCase().startsWith('ja'))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function note(m){const el=$('#note');if(!el)return;el.textContent=m;clearTimeout(Q.nt);Q.nt=setTimeout(()=>{el.textContent=''},5000)}
 function speak(){
-  try{const u=new SpeechSynthesisUtterance(Q.cur.c);u.lang='ja-JP';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+  try{
+    if(!('speechSynthesis' in window)){note('เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน');return}
+    pickVoice();
+    if(!JV){note('เครื่องนี้ยังไม่มีเสียงภาษาญี่ปุ่น ลองเปิดด้วย Edge หรือมือถือ หรือติดตั้งเสียงญี่ปุ่นเพิ่มในระบบ');return}
+    const u=new SpeechSynthesisUtterance(Q.cur.c);u.lang='ja-JP';u.voice=JV;u.rate=.8;
+    if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(()=>speechSynthesis.speak(u),120)}else speechSynthesis.speak(u);
+  }catch(e){note('เล่นเสียงไม่สำเร็จ ลองใหม่อีกครั้ง')}
 }
 
+const PRESETS=[
+ {name:'ฮิรางานะครบ',desc:'46 ตัวพื้นฐาน',types:{h:true,k:false},groups:BASIC},
+ {name:'คาตาคานะครบ',desc:'46 ตัวพื้นฐาน',types:{h:false,k:true},groups:BASIC},
+ {name:'ทวนทั้งสองชุด',desc:'ฮิรางานะ + คาตาคานะ พื้นฐาน',types:{h:true,k:true},groups:BASIC},
+ {name:'ครบทุกแบบ',desc:'รวมเสียงขุ่น กึ่งขุ่น และเสียงควบ',types:{h:true,k:true},groups:GROUPS}];
+const HINT={flash:'ดูตัวอักษร แล้วแตะการ์ดเพื่อดูคำอ่าน (romaji)',type:'ดูตัวอักษร แล้วพิมพ์คำอ่านเป็น romaji เช่น か → ka',choice:'ดูตัวอักษร แล้วเลือกคำอ่านที่ถูกจาก 4 ตัวเลือก',stats:''};
+const sameSet=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+const gRom=g=>g==='yo'?'kya':ROWS.find(r=>r[0]===g)[2].split(' ')[0];
 function settingsHTML(){
   const n=poolOf().length;
-  return `<details${n?'':' open'}><summary>เลือกชุดอักษร (${n} ตัว)</summary>
+  const cur=PRESETS.findIndex(p=>p.types.h===!!S.types.h&&p.types.k===!!S.types.k&&sameSet(p.groups,S.groups));
+  return `<p class="muted" style="margin:0 0 8px"><b>เริ่มตรงนี้:</b> เลือกระดับที่อยากฝึก เปลี่ยนได้ตลอด</p>
+  <div class="presets">${PRESETS.map((p,i)=>`<button class="preset${i===cur?' on':''}" data-preset="${i}"><b>${p.name}</b><span>${p.desc}</span></button>`).join('')}</div>
+  <details${n?'':' open'}><summary>ปรับเอง (${n} ตัว)</summary>
   <div class="row">${[['h','ひらがな'],['k','カタカナ']].map(([t,l])=>`<button class="chip${S.types[t]?' on':''}" data-type="${t}">${l}</button>`).join('')}</div>
-  <div class="row">${GROUPS.map(g=>`<button class="chip${S.groups.includes(g)?' on':''}" data-group="${g}">${gLabel(g)}</button>`).join('')}</div>
+  <div class="row">${GROUPS.map(g=>`<button class="chip${S.groups.includes(g)?' on':''}" data-group="${g}">${gLabel(g)}<small>${gRom(g)}</small></button>`).join('')}</div>
   <div class="row"><button class="lnk" data-act="basic">แถวพื้นฐาน</button><button class="lnk" data-act="all">ทั้งหมด</button><button class="lnk" data-act="none">ล้าง</button></div>
-  <p class="muted">が–ぽ คือเสียงขุ่น/กึ่งขุ่น และ きゃ คือเสียงควบ ตัวที่ตอบผิดบ่อยจะโผล่มาบ่อยขึ้น</p></details>`;
+  <p class="muted">หนึ่งปุ่ม = หนึ่งแถว ตัวเล็กใต้ปุ่มคือคำอ่านของตัวแรกในแถว が–ぽ คือเสียงขุ่น/กึ่งขุ่น และ きゃ คือเสียงควบ ตัวที่ตอบผิดบ่อยจะโผล่มาบ่อยขึ้น</p></details>`;
 }
 function practiceHTML(){
   const c=Q.cur;
@@ -169,7 +201,7 @@ function statsHTML(){
 function render(){
   const tabs=[['flash','แฟลชการ์ด'],['type','พิมพ์ตอบ'],['choice','เลือกตอบ'],['stats','สถิติ']];
   $('#app').innerHTML=`<header><h1>かな練習</h1><div class="sc">streak <b>${S.streak}</b></div></header>
-  <nav class="tabs">${tabs.map(([m,l])=>`<button class="tab${S.mode===m?' on':''}" data-mode="${m}">${l}</button>`).join('')}</nav>
+  <nav class="tabs">${tabs.map(([m,l])=>`<button class="tab${S.mode===m?' on':''}" data-mode="${m}">${l}</button>`).join('')}</nav><div id="note" class="note" role="status"></div><p class="hint">${HINT[S.mode]}</p>
   ${S.mode==='stats'?statsHTML():settingsHTML()+practiceHTML()}`;
   const i=$('#ans');if(i&&Q.phase==='ask')i.focus();
 }
@@ -186,11 +218,12 @@ function choose(i){
 }
 function setGroups(g){S.groups=g;save();next()}
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-mode],[data-type],[data-group],[data-act],[data-opt]');if(!t)return;
+  const t=e.target.closest('[data-mode],[data-type],[data-group],[data-act],[data-opt],[data-preset]');if(!t)return;
   const d=t.dataset;
   if(d.mode){clearTimeout(Q.timer);S.mode=d.mode;Q.confirm=false;save();d.mode==='stats'?render():next()}
   else if(d.type){S.types[d.type]=!S.types[d.type];save();next();const el=$('details');if(el)el.open=true}
   else if(d.group){const g=d.group;S.groups=S.groups.includes(g)?S.groups.filter(x=>x!==g):[...S.groups,g];save();next();const el=$('details');if(el)el.open=true}
+  else if(d.preset!==undefined){const p=PRESETS[+d.preset];S.types={...p.types};S.groups=[...p.groups];save();next()}
   else if(d.opt!==undefined)choose(+d.opt);
   else switch(d.act){
     case'flip':Q.flip=!Q.flip;render();break;
